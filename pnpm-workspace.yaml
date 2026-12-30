@@ -1,0 +1,8 @@
+allowBuilds:
+  sharp: true
+  "@prisma/engines": true
+  prisma: true
+  esbuild: true
+overrides:
+  "effect@3.20.0": "3.22.1"
+  "prisma>mysql2": "3.25.0"

@@ -1,0 +1,36 @@
+@import "tailwindcss" source(none);
+@import "./foundation.css";
+@source "../app";
+@source "../components";
+@source "../features";
+@layer base {
+  body {
+    font-family: "Onest Variable", sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    background: var(--color-canvas);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  strong,
+  b {
+    font-weight: 550;
+  }
+  svg.lucide {
+    stroke-width: var(--icon-stroke);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}

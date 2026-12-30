@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>werb0 lab</title>
+    <style>
+      body {
+        background: #000;
+        color: #f2f2f2;
+        font: 15px system-ui;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        text-align: center;
+      }
+      button {
+        color: inherit;
+        background: none;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+        padding: 0;
+      }
+      #mark {
+        font:
+          550 clamp(25px, 6vw, 32px) Onest,
+          system-ui;
+        letter-spacing: -0.055em;
+      }
+      video,
+      img {
+        display: block;
+        width: min(74vw, 52svh, 352px);
+        aspect-ratio: 1;
+        margin: 0 auto 24px;
+      }
+      aside {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        margin-top: 16px;
+      }
+      p {
+        color: #aaa;
+        max-width: 320px;
+        line-height: 1.45;
+        margin: 0 auto;
+      }
+      #retry {
+        padding: 14px 24px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        img[src^="data:"] {
+          animation: seed 850ms ease-in-out infinite alternate;
+        }
+        @keyframes seed {
+          from {
+            transform: scale(0.97);
+          }
+          to {
+            transform: scale(1);
+          }
+        }
+      }
+    </style>
+    <script
+      async
+      id="sdk"
+      src="https://telegram.org/js/telegram-web-app.js?65"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <button id="mark" aria-label="Пропустить заставку">
+        <img src="data:image/webp;base64,SEED_FRAME" alt="" />werb0 lab
+      </button>
+      <aside>
+        <p role="status"></p>
+        <button id="retry" hidden>Повторить</button>
+      </aside>
+    </main>
+    <script>
+      const mark = document.querySelector("#mark"),
+        msg = document.querySelector("p"),
+        retry = document.querySelector("#retry");
+      retry.onclick = () => location.reload();
+      let play = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try {
+        play = play && !sessionStorage.getItem("werb0-lab:intro");
+      } catch {}
+      const controller = new AbortController();
+      const slow = setTimeout(
+        () => (msg.textContent = "Открываем приложение…"),
+        2400,
+      );
+      const deadline = setTimeout(() => {
+        controller.abort();
+        fail("Не удалось подключиться. Проверь интернет.");
+      }, 15000);
+      function stop() {
+        clearTimeout(slow);
+        clearTimeout(deadline);
+      }
+      function fail(text, again = true) {
+        stop();
+        msg.textContent = text;
+        retry.hidden = !again;
+      }
+      let skip;
+      const growth = new Promise((resolve) => {
+        skip = resolve;
+        mark.onclick = resolve;
+        if (!play) resolve();
+      });
+      let started = false;
+      async function enter(data) {
+        if (started || controller.signal.aborted) return;
+        started = true;
+        const { signal } = controller;
+        try {
+          const auth = await fetch("/entry", {
+            method: "POST",
+            body: data,
+            headers: { Accept: "text/html" },
+            signal,
+          });
+          if (auth.status === 403)
+            return fail(
+              "Нет доступа или время входа истекло. Открой приложение заново из тестового бота.",
+              false,
+            );
+          if (
+            !auth.ok ||
+            !auth.headers.get("content-type")?.startsWith("text/html")
+          )
+            throw Error();
+          const html = await auth.text();
+          // Warm the same-origin browser cache while the splash is still visible.
+          const urls = new Set(["/werb0-organic.webp"]);
+          for (const [, path] of html.matchAll(
+            /(?:src|href)="(\/_next\/static\/chunks\/[\w.~-]+\.(?:css|js))"/g,
+          ))
+            urls.add(path);
+          await Promise.all([
+            growth,
+            ...Array.from(urls, async (url) => {
+              const response = await fetch(url, { signal });
+              if (!response.ok) throw Error();
+              await response.arrayBuffer();
+            }),
+          ]);
+          stop();
+          try {
+            sessionStorage.setItem("werb0-lab:intro", "1");
+          } catch {}
+          history.replaceState(null, "", "/?preview=1");
+          document.open();
+          document.write(html);
+          document.close();
+        } catch {
+          controller.abort();
+          fail("Не удалось загрузить приложение. Проверь интернет.");
+        }
+      }
+      function ready() {
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+          tg.ready();
+          tg.expand();
+          if (tg.initData) enter(tg.initData);
+        }
+        if (!started)
+          fail(
+            "Открой тестовую версию через @werb0_lab_dev_bot в Telegram.",
+            false,
+          );
+      }
+      const signed = new URLSearchParams(location.hash.slice(1)).get(
+        "tgWebAppData",
+      );
+      if (signed) {
+        enter(signed);
+        // Let native clients reveal the first frame even if the SDK is delayed.
+        if (!window.Telegram?.WebApp) {
+          try {
+            window.TelegramWebviewProxy?.postEvent("web_app_ready", "{}");
+          } catch {}
+        }
+      }
+      if (window.Telegram?.WebApp) ready();
+      else {
+        const sdk = document.querySelector("#sdk");
+        sdk.onload = ready;
+        sdk.onerror = () => {
+          if (!started) fail("Не удалось подключиться к Telegram.");
+        };
+      }
+    </script>
+    <script>
+      if (play) {
+        const poster = mark.querySelector("img");
+        const video = document.createElement("video");
+        video.muted = true;
+        video.playsInline = true;
+        video.setAttribute("aria-hidden", "true");
+        video.poster = poster.src;
+        video.onended = skip;
+        video.onerror = skip;
+        // A single download avoids several range requests over the preview tunnel.
+        const media = new AbortController();
+        const limit = setTimeout(() => {
+          media.abort();
+          skip();
+        }, 2000);
+        fetch("/organic-intro.mp4", { signal: media.signal })
+          .then((response) => {
+            if (!response.ok) throw Error();
+            return response.blob();
+          })
+          .then(async (blob) => {
+            video.src = URL.createObjectURL(blob);
+            poster.replaceWith(video);
+            await video.play();
+            clearTimeout(limit);
+            setTimeout(skip, 1550);
+          })
+          .catch(() => {
+            video.replaceWith(poster);
+            skip();
+          });
+        growth.then(() => {
+          clearTimeout(limit);
+          media.abort();
+        });
+      }
+    </script>
+    <style>
+      @font-face {
+        font-family: Onest;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("/onest-latin.woff2") format("woff2");
+      }
+    </style>
+  </body>
+</html>

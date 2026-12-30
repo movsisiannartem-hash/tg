@@ -1,0 +1,270 @@
+.lab {
+  min-height: 100svh;
+  padding-inline: max(var(--inset), (100% - 1140px)/2);
+  letter-spacing: -0.012em;
+}
+.lab > header,
+.lab > footer,
+.head,
+.title,
+.between,
+.lab nav,
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lab > header,
+.lab > footer {
+  min-height: 84px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.lab > header span:first-child,
+.lab nav a,
+.lab footer a,
+.views,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lab > header span:first-child {
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.lab > header b {
+  margin: 0 10px;
+  color: var(--color-outline);
+}
+.title {
+  padding-block: 36px 40px;
+  align-items: end;
+}
+.title h1 {
+  font-size: clamp(44px, 6.4vw, 86px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.title button {
+  color: var(--color-muted);
+}
+.lab nav {
+  border-block: 1px solid var(--color-divider);
+  padding-block: 8px;
+  row-gap: 0;
+}
+.lab nav a,
+.lab > footer a {
+  color: var(--color-text);
+  font-weight: 450;
+  font-size: 15px;
+  min-height: 44px;
+}
+.lab a svg {
+  color: var(--color-muted);
+  transition: transform 0.16s;
+}
+.lab a:hover svg {
+  transform: translate(2px, 2px);
+  color: var(--color-text);
+}
+.lab section {
+  padding-block: clamp(40px, 4.2vw, 60px);
+  border-bottom: 1px solid var(--color-divider);
+}
+.head,
+.lab section > h2 {
+  margin-bottom: var(--section-gap);
+}
+.head h2,
+.lab section > h2 {
+  font-size: var(--size-title);
+  font-weight: 520;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+.practice,
+.two,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.practice {
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(28px, 5vw, 80px);
+}
+.between {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.lesson > :first-child {
+  margin: -10px -8px 0 0;
+}
+.lesson h3 {
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 520;
+  font-size: var(--size-heading);
+  margin: 0 0 24px;
+}
+.lesson [role="progressbar"] {
+  margin: 12px 0;
+}
+.lesson > button {
+  margin-top: 8px;
+}
+.views {
+  gap: 0;
+}
+.views button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+}
+.views [aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.search {
+  margin-bottom: 24px;
+}
+.search > div:first-child {
+  flex: 1;
+  min-width: min(100%, 280px);
+}
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lab form {
+  display: grid;
+  gap: 20px;
+}
+.lab form > button {
+  justify-self: start;
+}
+.lab form .two {
+  align-items: start;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.actions > :last-child {
+  margin-left: 8px;
+}
+.state {
+  background: var(--color-surface);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+}
+.lab dialog {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .practice {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .lab > header {
+    font-size: 12px;
+    min-height: 68px;
+  }
+  .lab > header span:first-child {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .lab > header svg {
+    width: 22px;
+  }
+  .lab > header b {
+    margin: 0 3px;
+  }
+  .title {
+    padding: 24px 0;
+    align-items: center;
+  }
+  .title button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .title h1 {
+    font-size: clamp(30px, 9vw, 56px);
+  }
+  .lab nav {
+    justify-content: start;
+    column-gap: 20px;
+  }
+  .lab nav a {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .practice,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .practice {
+    gap: 40px;
+  }
+  .head h2,
+  .lab section > h2 {
+    font-size: 28px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions > * {
+    flex: 1 0 auto;
+  }
+  .actions > :last-child {
+    margin-left: 0;
+  }
+  .lab > footer {
+    padding-block: 20px;
+    font-size: 13px;
+  }
+  .lab > footer span {
+    max-width: 60%;
+  }
+  .search {
+    gap: 16px;
+  }
+}
+@media (max-width: 550px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 365px) {
+  .title button {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+  }
+  .title button svg {
+    width: 20px;
+  }
+  .lab > header {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab a svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,37 @@
+.word,
+.word em,
+.word i {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre;
+}
+.word {
+  font-weight: 540;
+  letter-spacing: -0.052em;
+  line-height: 1.15;
+}
+.word[data-face="1"] {
+  font-weight: 610;
+  letter-spacing: -0.065em;
+}
+.word[data-face="1"] em {
+  font-weight: 380;
+  color: #aeaeae;
+  letter-spacing: -0.045em;
+}
+.word[data-face="2"] {
+  font-weight: 500;
+  letter-spacing: -0.026em;
+}
+.word[data-face="2"] i {
+  position: relative;
+}
+.word[data-face="2"] i:after {
+  content: "";
+  position: absolute;
+  inset: 23% auto 20% 48%;
+  width: 0.064em;
+  background: currentColor;
+  transform: rotate(31deg);
+}
